@@ -1,0 +1,12 @@
+# Mirrors the Ruff version + rules enforced in CI (.github/workflows/ci.yml,
+# config in dashboard/pyproject.toml). pre-commit.ci requires this file at the
+# repo root; without it every PR fails its ci-config step.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.13.0
+    hooks:
+      # CI lints only dashboard/ (working-directory in ci.yml, config in
+      # dashboard/pyproject.toml); keep the hook scoped the same way so
+      # unrelated scripts elsewhere in the repo are not suddenly gated.
+      - id: ruff-check
+        files: ^dashboard/

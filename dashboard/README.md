@@ -23,7 +23,7 @@ Dash's built-in MCP server is enabled at `http://127.0.0.1:8050/_mcp`.
 
 | Page | Contents |
 | --- | --- |
-| Overview | KPI cards, salary envelope, postings trend (1Y/3Y/All), remote-policy donut, seniority dumbbell, top-companies watchlist |
+| Overview | KPI cards, salary envelope, postings trend (1Y/3Y/All), remote-policy donut, seniority salary ranges, top-skills and top-companies panels |
 | Skills | Most demanded skills, highest-paying skills, most common skill pairs |
 | Companies & Locations | Company ranking toggle (postings / salary ceilings), consolidated locations |
 | Data Notes | Per-dataset provenance (generated SQL) + data caveats |

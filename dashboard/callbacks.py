@@ -19,11 +19,15 @@ def set_active_nav(pathname, nav_id):
 
 @callback(
     Output("trend-chart", "data"),
+    Output("trend-chart", "referenceDots"),
     Input("trend-range", "value"),
     prevent_initial_call=True,
 )
 def update_trend(rng):
-    return loader.monthly_for_range(rng or "all").to_dict("records")
+    from pages.overview import peak_reference_dot
+
+    records = loader.monthly_for_range(rng or "all").to_dict("records")
+    return records, peak_reference_dot(records)
 
 
 @callback(
@@ -85,12 +89,12 @@ clientside_callback(
 
 @callback(
     Output("mantine-provider", "forceColorScheme"),
-    Output("seniority-dumbbell", "figure"),
     Input("theme-toggle", "n_clicks"),
     State("mantine-provider", "forceColorScheme"),
     prevent_initial_call=True,
 )
 def toggle_theme(n_clicks, current):
+    # Seniority is now DMC range bars (CSS-var driven), so a scheme flip
+    # restyles it automatically — no figure rebuild needed.
     dark = (current or "light") == "dark"
-    from pages.overview import dumbbell_fig
-    return ("light" if dark else "dark"), dumbbell_fig(dark=not dark)
+    return "light" if dark else "dark"
