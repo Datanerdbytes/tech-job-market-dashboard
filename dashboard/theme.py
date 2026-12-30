@@ -13,6 +13,7 @@ GREEN = "#B9F5C8"
 PINK = "#FFD6F5"
 PURPLE = "#6425FE"
 INK = "#2C2C2C"
+AMBER = "#D97706"
 
 # Ordered series colors for multi-series charts.
 SERIES = [PURPLE, "#0EA5A0", BEIGE, "#3FA860", PINK, "#7C4DF6"]
